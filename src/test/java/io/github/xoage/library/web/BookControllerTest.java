@@ -3,8 +3,10 @@ package io.github.xoage.library.web;
 import io.github.xoage.library.model.Author;
 import io.github.xoage.library.model.Book;
 import io.github.xoage.library.repository.BookRepository;
+import io.github.xoage.library.security.SecurityConfig;
 import io.github.xoage.library.service.LibraryService;
 import org.junit.jupiter.api.Test;
+import org.springframework.context.annotation.Import;
 import org.springframework.data.domain.*;
 import org.springframework.http.MediaType;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +25,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(BookController.class)
+@Import(SecurityConfig.class)
 class BookControllerTest {
 
     @Autowired
