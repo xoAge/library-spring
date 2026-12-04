@@ -20,6 +20,7 @@ services:
     build: .
     environment:
       DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/library_spring
     ports:
       - "8080:8080"
