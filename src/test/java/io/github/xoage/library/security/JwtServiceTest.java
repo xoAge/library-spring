@@ -44,13 +44,14 @@ class JwtServiceTest {
 
     @Test
     void tamperedToken_isRejected() {
-        String token = service(60).issue(admin);
-        // портим последний символ подписи
-        char last = token.charAt(token.length() - 1);
-        String tampered = token.substring(0, token.length() - 1) + (last == 'A' ? 'B' : 'A');
+        String[] parts = service(60).issue(admin).split("\\.");
+        // портим первый символ подписи
+        char first = parts[2].charAt(0);
+        String tampered = parts[0] + "." + parts[1] + "." + (first == 'A' ? 'B' : 'A') + parts[2].substring(1);
 
         assertThrows(JwtException.class, () -> decoder.decode(tampered));
     }
+
 
     @Test
     void tokenSignedWithOtherSecret_isRejected() {
