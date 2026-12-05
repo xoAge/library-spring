@@ -1,5 +1,7 @@
 package io.github.xoage.library.web;
 
+import io.github.xoage.library.service.InvalidCredentialsException;
+import io.github.xoage.library.service.UsernameTakenException;
 import io.github.xoage.library.service.NotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.*;
@@ -22,6 +24,16 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler { //по
     @ExceptionHandler(NotFoundException.class)
     public ProblemDetail handleNotFound(NotFoundException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
+    }
+
+    @ExceptionHandler(UsernameTakenException.class)
+    public ProblemDetail handleUsernameTaken(UsernameTakenException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ProblemDetail handleInvalidCredentials(InvalidCredentialsException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, e.getMessage());
     }
 
     /// Нарушены ограничения базы. Код PostgreSQL лежит внутри исходного SQLException.

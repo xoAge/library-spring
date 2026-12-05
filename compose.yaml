@@ -21,6 +21,8 @@ services:
     environment:
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/library_spring
     ports:
       - "8080:8080"
