@@ -11,14 +11,18 @@ import org.springframework.data.domain.*;
 import org.springframework.http.MediaType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
 import java.util.List;
 import java.util.Optional;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -32,12 +36,19 @@ class BookControllerTest {
     private MockMvc mockMvc;
 
     @MockitoBean
+    private JwtDecoder jwtDecoder;
+
+    @MockitoBean
     private BookRepository bookRepository;
 
     @MockitoBean
     private LibraryService service;
 
     private final Author author = new Author(1, "Михаил Булгаков");
+
+    private static RequestPostProcessor admin() {
+        return jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"));
+    }
 
     @Test
     void find_returnsPageOfBooks() throws Exception {
@@ -91,6 +102,7 @@ class BookControllerTest {
                 .thenReturn(new Book(10, "Новая книга", author, 2024, null));
 
         mockMvc.perform(post("/books")
+                        .with(admin())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                             { "title": "Новая книга", "authorId": 1, "year": 2024 }
@@ -103,6 +115,7 @@ class BookControllerTest {
     @Test
     void create_returns400_whenInvalid() throws Exception {
         mockMvc.perform(post("/books")
+                        .with(admin())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                             { "title": "", "year": 1000 }
