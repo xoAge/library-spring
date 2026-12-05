@@ -1,7 +1,9 @@
 package io.github.xoage.library;
 
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
+import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 import io.swagger.v3.oas.annotations.info.Info;
+import io.swagger.v3.oas.annotations.security.SecurityScheme;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -9,6 +11,13 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
         title = "Домашняя библиотека API",
         version = "1.0",
         description = "REST API для учёта книг и авторов"))
+
+@SecurityScheme(
+        name = "bearerAuth",
+        type = SecuritySchemeType.HTTP,
+        scheme = "bearer",
+        bearerFormat = "JWT",
+        description = "Токен из POST /auth/login. Вставляйте только сам токен, без слова Bearer")
 
 @SpringBootApplication
 public class LibrarySpringApplication {
