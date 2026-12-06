@@ -20,9 +20,9 @@ services:
     build: .
     environment:
       DB_PASSWORD: ${DB_PASSWORD}
-      JWT_SECRET: ${JWT_SECRET}
+      JWT_SECRET: ${JWT_SECRET:?задайте JWT_SECRET в файле .env}
       ADMIN_USERNAME: ${ADMIN_USERNAME}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?задайте ADMIN_PASSWORD в файле .env}
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/library_spring
     ports:
       - "8080:8080"
